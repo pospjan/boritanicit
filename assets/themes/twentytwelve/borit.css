@@ -1,0 +1,43 @@
+#logo {
+	display: none;
+	position: absolute;
+	right: 10px;
+	top: 10px;
+}
+
+#masthead {
+	position: relative;
+}
+
+@media screen and (min-width: 600px) {
+	#logo {
+		display: block;
+	}		
+}
+
+.site-info {
+	text-align: center;
+}
+
+#jid table {
+	width: 500px;
+}
+
+#jid .required {
+	color: black;
+}
+
+#jid input{
+	width: 200px;
+}
+
+#jid select {
+	padding: 4px 2px 4px 10px;
+}
+
+#jid td, #jid th, #jid table {
+	border: 0;
+}
+.error {
+	color: red;
+}

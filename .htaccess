@@ -1,0 +1,18 @@
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+
+AddType font/woff2 .woff2
+AddType application/vnd.ms-powerpoint .ppt
+
+RewriteEngine On
+
+# Force HTTPS (301). The server sits behind nginx, which terminates TLS, so also trust
+# X-Forwarded-Proto - otherwise HTTPS requests would look like HTTP and loop.
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,END]
+
+# Clean URLs, rewritten internally: /info and /info/ -> info.html
+# ($1 comes from the RewriteRule below; [END] stops the engine re-running on the result)
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^([a-z0-9-]+)/?$ $1.html [END]
